@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}All Jobs | Dunamis Favour Global Prints{% endblock %}
+
+{% block content %}
+    <div class="page-head">
+        <h1>All Printing Jobs</h1>
+        <p>View and track customer orders. Rows with a red edge are past their deadline.</p>
+    </div>
+
+    <!-- Filter buttons: All / Unstarted / In Progress / Ready / Delivered -->
+    <div class="filters">
+        <a href="{{ url_for('view_jobs') }}"
+           class="{{ 'active' if not status_filter }}">All</a>
+        {% for s in statuses %}
+            <a href="{{ url_for('view_jobs', status=s) }}"
+               class="{{ 'active' if status_filter == s }}">{{ s }}</a>
+        {% endfor %}
+        <a class="new-job-link" href="{{ url_for('new_job') }}">+ Create New Job</a>
+    </div>
+
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Paid</th>
+                <th>Balance</th>
+                <th>Deadline</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for job in jobs %}
+            <tr class="{{ 'overdue' if job['deadline'] < today and job['status'] in ('Unstarted', 'In Progress') }}">
+                <td>{{ job["id"] }}</td>
+                <td>{{ job["customer_name"] }}</td>
+                <td class="nowrap">{{ job["phone"] }}</td>
+                <td>{{ job["job_description"] }}</td>
+                <td>{{ job["quantity"] }}</td>
+                <td class="nowrap">{{ job["price"]|naira }}</td>
+                <td class="nowrap">{{ job["amount_paid"]|naira }}</td>
+                <!-- NEW: what the customer still owes -->
+                {% set balance = job["price"] - job["amount_paid"] %}
+                <td class="{{ 'owing' if balance > 0 else 'settled' }}">
+                    {{ balance|naira }}
+                </td>
+                <td class="due">{{ job["deadline"] }}</td>
+                <td>
+                    <!-- NEW: pick a status and it saves immediately -->
+                    <form class="status-form" method="POST"
+                          action="{{ url_for('update_status', job_id=job['id']) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <select name="status"
+                                class="badge {{ job['status']|lower|replace(' ', '-') }}"
+                                onchange="this.form.submit()">
+                            {% for s in statuses %}
+                                <option value="{{ s }}" {{ 'selected' if s == job['status'] }}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="10" class="empty">No jobs found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+{% endblock %}

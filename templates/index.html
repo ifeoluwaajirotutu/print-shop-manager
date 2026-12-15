@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Dunamis Favour Global Prints{% endblock %}
+
+{% block content %}
+    <div class="page-head">
+        <h1>Hello, {{ user["full_name"] }}</h1>
+        <p>Here's where the shop stands today.</p>
+    </div>
+
+    <div class="cards">
+        <a class="card-link" href="{{ url_for('view_jobs') }}">
+            <div class="summary-card yellow">
+                <h3>Active jobs</h3>
+                <p class="big">{{ active_jobs }}</p>
+                <p class="hint">Unstarted or in progress</p>
+            </div>
+        </a>
+        <a class="card-link" href="{{ url_for('view_jobs', status='Ready') }}">
+            <div class="summary-card green">
+                <h3>Ready for collection</h3>
+                <p class="big">{{ ready_jobs }}</p>
+                <p class="hint">Waiting for the customer</p>
+            </div>
+        </a>
+        <div class="summary-card {{ 'red' if overdue_jobs else '' }}">
+            <h3>Overdue</h3>
+            <p class="big">{{ overdue_jobs }}</p>
+            <p class="hint">Past deadline, not yet ready</p>
+        </div>
+        {% if owed is not none %}
+        <div class="summary-card">
+            <h3>Money owed</h3>
+            <p class="big money">{{ owed|naira }}</p>
+            <p class="hint">Balances across all jobs</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="quick-actions">
+        <a class="btn yellow" href="{{ url_for('new_job') }}">+ New job</a>
+        <a class="btn" href="{{ url_for('queue') }}">Open production queue</a>
+    </div>
+{% endblock %}

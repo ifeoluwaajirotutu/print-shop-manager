@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Staff Accounts | Dunamis Favour Global Prints{% endblock %}
+{% block content %}
+    <div class="page-head">
+        <h1>Staff Accounts</h1>
+        <p>Only the owner can add, deactivate or reset passwords for accounts.</p>
+    </div>
+
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u["full_name"] }}</td>
+                <td>{{ u["username"] }}</td>
+                <td>{{ u["role"]|capitalize }}</td>
+                <td>{{ "Active" if u["active"] else "Deactivated" }}</td>
+                <td>
+                    <form class="status-form inline" method="POST"
+                          action="{{ url_for('reset_password', user_id=u['id']) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <input type="password" name="password" placeholder="New password" minlength="8" required>
+                        <button type="submit" class="small">Reset</button>
+                    </form>
+                    {% if u["id"] != user["id"] %}
+                    <form class="status-form inline" method="POST"
+                          action="{{ url_for('toggle_user', user_id=u['id']) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button type="submit" class="small">{{ "Deactivate" if u["active"] else "Reactivate" }}</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+
+    <h2>Add a new account</h2>
+    <form method="POST" action="{{ url_for('add_user') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="full_name">Full name</label>
+        <input type="text" id="full_name" name="full_name" required>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+        <label for="password">Password (at least 8 characters)</label>
+        <input type="password" id="password" name="password" minlength="8" required>
+        <label for="role">Role</label>
+        <select id="role" name="role">
+            {% for r in roles %}<option value="{{ r }}">{{ r|capitalize }}</option>{% endfor %}
+        </select>
+        <button type="submit">Create account</button>
+    </form>
+{% endblock %}

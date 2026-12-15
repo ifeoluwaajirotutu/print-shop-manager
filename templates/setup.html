@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}First-time setup | Dunamis Favour Global Prints{% endblock %}
+{% block content_auth %}
+    <div class="auth-card">
+        <h2>Set up the owner account</h2>
+        <p>This main account can add staff and see everything. This page only works once.</p>
+        <form method="POST" action="{{ url_for('setup') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="full_name">Full name</label>
+            <input type="text" id="full_name" name="full_name" required autofocus>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" autocomplete="username" required>
+            <label for="password">Password (at least 8 characters)</label>
+            <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" required>
+            <button type="submit">Create owner account</button>
+        </form>
+    </div>
+{% endblock %}

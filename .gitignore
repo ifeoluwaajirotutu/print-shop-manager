@@ -1,0 +1,24 @@
+# Database files: these hold real customer and financial data
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Secrets and local settings (secret_key.txt signs login cookies)
+.env
+secret_key.txt
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Backups and uploaded customer artwork (added for later features)
+backups/
+uploads/

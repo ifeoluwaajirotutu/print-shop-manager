@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dunamis Favour Global Prints{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if user %}
+    <div class="sidebar">
+        <div class="brand">
+            <span class="brand-mark">Print &bull; Brand &bull; Produce</span>
+            <h2>Dunamis Favour <span>Global Prints</span></h2>
+        </div>
+
+        <nav>
+            {% if user["role"] in ("owner", "staff") %}
+                <a href="{{ url_for('home') }}" class="{{ 'active' if page == 'home' }}">Dashboard</a>
+                <a href="{{ url_for('view_jobs') }}" class="{{ 'active' if page == 'view_jobs' }}">Jobs</a>
+                <a href="{{ url_for('new_job') }}" class="{{ 'active' if page == 'new_job' }}">+ New Job</a>
+            {% endif %}
+            <a href="{{ url_for('queue') }}" class="{{ 'active' if page == 'queue' }}">Production Queue</a>
+            {% if user["role"] == "owner" %}
+                <a class="soon">Inventory <small>soon</small></a>
+                <a class="soon">Accounting <small>soon</small></a>
+                <a href="{{ url_for('users') }}" class="{{ 'active' if page == 'users' }}">Staff Accounts</a>
+            {% endif %}
+        </nav>
+
+        <div class="whoami">
+            <p>{{ user["full_name"] }}<br><small>{{ user["role"] }}</small></p>
+            <form method="POST" action="{{ url_for('logout') }}" class="logout-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit">Sign out</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+{% else %}
+    <div class="auth-wrap">
+        <div class="auth-inner">
+            <div class="auth-brand">
+                <span class="brand-mark">Print &bull; Brand &bull; Produce</span>
+                <h1>Dunamis Favour <span>Global Prints</span></h1>
+            </div>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+            {% block content_auth %}{% endblock %}
+        </div>
+    </div>
+{% endif %}
+</body>
+</html>

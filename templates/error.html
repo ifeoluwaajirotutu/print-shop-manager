@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} | Dunamis Favour Global Prints{% endblock %}
+{% block content %}
+    <div class="error-box">
+        <div class="code">{{ code }}</div>
+        <h1>Sorry about that</h1>
+        <p>{{ message }}</p>
+        <a class="btn" href="{{ url_for('home') }}">Back to the start</a>
+    </div>
+{% endblock %}
+{% block content_auth %}
+    <div class="auth-card">
+        <h2>Error {{ code }}</h2>
+        <p>{{ message }}</p>
+        <a class="btn" href="{{ url_for('login') }}">Go to sign in</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,246 @@
+/* =========================================================
+   Dunamis Favour Global Prints
+   Brand colours: magenta + yellow (two of the four CMYK inks)
+   ========================================================= */
+:root {
+    --magenta:        #c2117a;
+    --magenta-dark:   #8f0c5a;
+    --magenta-deep:   #5e0839;
+    --magenta-tint:   #fbe6f2;
+    --yellow:         #ffd400;
+    --yellow-dark:    #e0b800;
+    --yellow-tint:    #fff6c7;
+    --ink:            #2a1020;
+    --ink-soft:       #6b5563;
+    --paper:          #fffaf0;
+    --white:          #ffffff;
+    --line:           #f0e3ea;
+    --green:          #1b7a43;
+    --green-tint:     #dcf3e4;
+    --red:            #c0262d;
+    --red-tint:       #fde4e4;
+    --radius:         12px;
+    --shadow:         0 1px 2px rgba(94, 8, 57, .06), 0 6px 18px rgba(94, 8, 57, .07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.45;
+}
+
+h1, h2, h3 { color: var(--magenta-deep); margin: 0 0 .4em; letter-spacing: -.01em; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.3rem; margin-top: 1.8em; }
+p  { margin: 0 0 1em; color: var(--ink-soft); }
+a  { color: var(--magenta); }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    position: fixed; top: 0; left: 0;
+    width: 250px; height: 100vh;
+    display: flex; flex-direction: column;
+    padding: 22px 16px;
+    color: var(--white);
+    background:
+        radial-gradient(circle at 1.5px 1.5px, rgba(255, 212, 0, .22) 1.5px, transparent 1.6px) 0 0 / 14px 14px,
+        linear-gradient(180deg, var(--magenta) 0%, var(--magenta-dark) 100%);
+}
+/* halftone dots fade out toward the top, like ink coverage */
+.sidebar::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, var(--magenta) 0%, var(--magenta) 30%, transparent 85%);
+}
+.sidebar > * { position: relative; }
+
+.brand { padding: 4px 8px 22px; border-bottom: 1px solid rgba(255,255,255,.18); margin-bottom: 18px; }
+.brand .brand-mark {
+    display: inline-block; background: var(--yellow); color: var(--magenta-deep);
+    font-weight: 800; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 4px; margin-bottom: 10px;
+}
+.brand h2 { color: var(--white); font-size: 1.15rem; line-height: 1.2; margin: 0; }
+.brand h2 span { color: var(--yellow); display: block; }
+
+.sidebar nav { flex: 1; }
+.sidebar nav a {
+    display: block; padding: 11px 14px; margin-bottom: 4px;
+    color: #ffe6f3; text-decoration: none; font-weight: 500;
+    border-radius: 8px; border-left: 4px solid transparent;
+    transition: background .15s;
+}
+.sidebar nav a:hover { background: rgba(255,255,255,.14); color: var(--white); }
+.sidebar nav a.active {
+    background: rgba(255,255,255,.18); color: var(--white);
+    border-left-color: var(--yellow); font-weight: 700;
+}
+.sidebar nav a.soon { opacity: .55; cursor: default; }
+.sidebar nav a.soon small {
+    background: rgba(0,0,0,.25); border-radius: 10px; padding: 1px 7px;
+    margin-left: 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .05em;
+}
+
+.whoami { padding: 14px 8px 0; border-top: 1px solid rgba(255,255,255,.18); }
+.whoami p { margin: 0 0 8px; color: var(--white); font-weight: 600; }
+.whoami small { color: var(--yellow); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
+.sidebar .logout-form { margin: 0; padding: 0; background: none; box-shadow: none; max-width: none; }
+.sidebar .logout-form button {
+    width: 100%; background: rgba(255,255,255,.14); color: var(--white);
+    border: 1px solid rgba(255,255,255,.3); border-radius: 8px;
+    padding: 9px; cursor: pointer; font-size: 14px; margin: 0;
+}
+.sidebar .logout-form button:hover { background: var(--yellow); color: var(--magenta-deep); border-color: var(--yellow); }
+
+/* ---------- Main area ---------- */
+.main-content { margin-left: 250px; padding: 34px 30px 60px; max-width: 1300px; }
+.page-head { margin-bottom: 22px; }
+.page-head p { margin: 0; }
+
+/* ---------- Flash messages ---------- */
+.flash { padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-weight: 600;
+         border-left: 5px solid; box-shadow: var(--shadow); background: var(--white); }
+.flash.success { border-color: var(--green); color: var(--green); background: var(--green-tint); }
+.flash.error   { border-color: var(--red);   color: var(--red);   background: var(--red-tint); }
+
+/* ---------- Dashboard cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-top: 8px; }
+.card-link { text-decoration: none; color: inherit; display: block; }
+.summary-card {
+    background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 20px 22px 18px; border-top: 5px solid var(--magenta); height: 100%;
+    transition: transform .15s, box-shadow .15s;
+}
+a.card-link:hover .summary-card { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(94,8,57,.14); }
+.summary-card h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin: 0 0 10px; }
+.summary-card .big { font-size: 2.3rem; font-weight: 800; color: var(--magenta-deep); line-height: 1; margin: 0; }
+.summary-card .big.money { font-size: clamp(1.5rem, 2.4vw, 2.1rem); overflow-wrap: anywhere; }
+.summary-card .hint { margin: 8px 0 0; font-size: .85rem; }
+.summary-card.yellow { border-top-color: var(--yellow); }
+.summary-card.green  { border-top-color: var(--green); }
+.summary-card.green .big { color: var(--green); }
+.summary-card.red    { border-top-color: var(--red); }
+.summary-card.red .big { color: var(--red); }
+
+.quick-actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- Buttons ---------- */
+.btn, .main-content button, .auth-card button {
+    display: inline-block; background: var(--magenta); color: var(--white);
+    padding: 11px 20px; border: none; border-radius: 9px; cursor: pointer;
+    font-size: 15px; font-weight: 700; text-decoration: none; font-family: inherit;
+    transition: background .15s, transform .1s;
+}
+.btn:hover, .main-content button:hover, .auth-card button:hover { background: var(--magenta-dark); }
+.btn:active, .main-content button:active { transform: translateY(1px); }
+.btn.yellow { background: var(--yellow); color: var(--magenta-deep); }
+.btn.yellow:hover { background: var(--yellow-dark); }
+.main-content button.small { padding: 6px 12px; font-size: 13px; font-weight: 600; }
+
+/* ---------- Forms ---------- */
+.main-content form, .auth-card form {
+    background: var(--white); max-width: 680px; padding: 26px 28px;
+    border-radius: var(--radius); box-shadow: var(--shadow); margin-top: 10px;
+}
+.auth-card form { padding: 0; box-shadow: none; margin: 0; max-width: none; background: none; }
+label { display: block; font-weight: 700; font-size: .9rem; margin: 16px 0 6px; color: var(--magenta-deep); }
+label:first-of-type { margin-top: 0; }
+input, select, textarea {
+    display: block; width: 100%; padding: 11px 12px; font-size: 15px; font-family: inherit;
+    border: 1.5px solid #e2d2db; border-radius: 9px; background: #fffdfb; color: var(--ink);
+}
+input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--magenta); box-shadow: 0 0 0 4px var(--magenta-tint);
+}
+form button[type=submit] { margin-top: 24px; }
+
+/* ---------- Filter pills ---------- */
+.filters { margin: 4px 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.filters a {
+    padding: 8px 16px; border-radius: 999px; background: var(--white);
+    color: var(--magenta-deep); text-decoration: none; font-size: 14px; font-weight: 600;
+    border: 1.5px solid var(--line);
+}
+.filters a:hover { border-color: var(--magenta); }
+.filters a.active { background: var(--magenta); color: var(--white); border-color: var(--magenta); }
+.filters a.new-job-link { background: var(--yellow); color: var(--magenta-deep); border-color: var(--yellow); margin-left: auto; }
+.filters a.new-job-link:hover { background: var(--yellow-dark); }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; }
+th {
+    background: var(--magenta-deep); color: var(--white); text-align: left;
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .07em;
+    padding: 13px 9px; white-space: nowrap;
+}
+td { padding: 12px 9px; border-bottom: 1px solid var(--line); font-size: .9rem; vertical-align: middle; }
+td.nowrap, td.due, td.owing, td.settled { white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--yellow-tint); }
+tr.overdue td:first-child { box-shadow: inset 4px 0 0 var(--red); }
+tr.overdue .due { color: var(--red); font-weight: 700; }
+td.owing   { color: var(--red); font-weight: 700; }
+td.settled { color: var(--green); font-weight: 600; }
+td.empty   { text-align: center; color: var(--ink-soft); padding: 34px; }
+
+/* inline forms inside tables should not look like cards */
+.main-content form.status-form {
+    background: none; box-shadow: none; padding: 0; margin: 0; max-width: none; display: inline-block;
+}
+.main-content form.status-form.inline { margin: 2px 6px 2px 0; }
+.main-content form.status-form.inline input { display: inline-block; width: 140px; padding: 6px 9px; font-size: 13px; }
+.main-content .status-form select {
+    width: auto; padding: 6px 28px 6px 12px; border-radius: 999px; font-size: 13px;
+    font-weight: 700; cursor: pointer; border-width: 1.5px;
+}
+.main-content .status-form select.unstarted   { background: #efeaed; color: #54464e; border-color: #cfc3ca; }
+.main-content .status-form select.in-progress { background: var(--yellow-tint); color: #7a5b00; border-color: var(--yellow-dark); }
+.main-content .status-form select.ready       { background: var(--green-tint); color: var(--green); border-color: #7fcf97; }
+.main-content .status-form select.delivered   { background: var(--magenta-tint); color: var(--magenta-dark); border-color: #e9a3cd; }
+
+/* ---------- Login / setup ---------- */
+.auth-wrap {
+    min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    background:
+        radial-gradient(circle at 1.5px 1.5px, rgba(194, 17, 122, .13) 1.5px, transparent 1.6px) 0 0 / 16px 16px,
+        var(--paper);
+}
+.auth-inner { width: 100%; max-width: 430px; }
+.auth-brand { text-align: center; margin-bottom: 22px; }
+.auth-brand .brand-mark {
+    display: inline-block; background: var(--yellow); color: var(--magenta-deep);
+    font-weight: 800; font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px; margin-bottom: 12px;
+}
+.auth-brand h1 { font-size: 1.7rem; line-height: 1.15; margin: 0; }
+.auth-brand h1 span { color: var(--magenta); display: block; }
+.auth-card {
+    background: var(--white); border-radius: 16px; padding: 28px; box-shadow: var(--shadow);
+    border-top: 6px solid var(--magenta);
+}
+.auth-card h2 { margin: 0 0 4px; font-size: 1.2rem; }
+.auth-card button[type=submit] { width: 100%; margin-top: 22px; padding: 13px; }
+
+/* ---------- Error page ---------- */
+.error-box { text-align: center; padding: 60px 20px; }
+.error-box .code { font-size: 4.5rem; font-weight: 800; color: var(--magenta); line-height: 1; }
+
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 860px) {
+    .sidebar { position: static; width: 100%; height: auto; padding: 14px 14px 10px; }
+    .sidebar::before { background: none; }
+    .brand { padding-bottom: 12px; margin-bottom: 10px; }
+    .sidebar nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; }
+    .sidebar nav a { white-space: nowrap; margin: 0; border-left: none; border-bottom: 3px solid transparent; }
+    .sidebar nav a.active { border-bottom-color: var(--yellow); }
+    .whoami { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; }
+    .whoami p { margin: 0; }
+    .sidebar .logout-form { width: 110px; }
+    .main-content { margin-left: 0; padding: 22px 16px 50px; }
+    h1 { font-size: 1.5rem; }
+    .filters a.new-job-link { margin-left: 0; }
+}

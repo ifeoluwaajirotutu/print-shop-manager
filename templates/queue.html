@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Production Queue | Dunamis Favour Global Prints{% endblock %}
+{% block content %}
+    <div class="page-head">
+        <h1>Production Queue</h1>
+        <p>Jobs waiting to be printed or in progress, most urgent first. Red edge means past deadline.</p>
+    </div>
+
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr><th>Job #</th><th>Customer</th><th>What to print</th><th>Qty</th>
+                <th>Deadline</th><th>Last updated by</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            {% for job in jobs %}
+            <tr class="{{ 'overdue' if job['deadline'] < today }}">
+                <td>{{ job["id"] }}</td>
+                <td>{{ job["customer_name"] }}</td>
+                <td>{{ job["job_description"] }}</td>
+                <td>{{ job["quantity"] }}</td>
+                <td class="due">{{ job["deadline"] }}</td>
+                <td>{{ job["updated_by"] or "-" }}</td>
+                <td>
+                    <form class="status-form" method="POST"
+                          action="{{ url_for('update_status', job_id=job['id']) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <select name="status" class="badge {{ job['status']|lower|replace(' ', '-') }}"
+                                onchange="this.form.submit()">
+                            {% for s in statuses %}
+                                <option value="{{ s }}" {{ 'selected' if s == job['status'] }}>{{ s }}</option>
+                            {% endfor %}
+                            {% if user["role"] != "production" %}
+                                <option value="Delivered">Delivered</option>
+                            {% endif %}
+                        </select>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="empty">Nothing waiting. All caught up.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+{% endblock %}
